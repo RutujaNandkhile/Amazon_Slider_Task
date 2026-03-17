@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Slider</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: #f3f3f3;
+}
+
+/* container */
+.container-box {
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+/* card */
+.card {
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* image preview */
+.preview-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-top: 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container container-box">
+
+    <div class="card shadow">
+        <h3 class="text-center mb-3">Edit Slider</h3>
+
+        <form action="/update_slider/<%= data._id %>" method="POST" enctype="multipart/form-data">
+
+            <!-- Title -->
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" 
+                       name="sliderTitle" 
+                       class="form-control"
+                       value="<%= data.sliderTitle %>" 
+                       required>
+            </div>
+
+            <!-- Caption -->
+            <div class="mb-3">
+                <label class="form-label">Caption</label>
+                <input type="text" 
+                       name="sliderCaption" 
+                       class="form-control"
+                       value="<%= data.sliderCaption %>" 
+                       required>
+            </div>
+
+            <!-- 🔥 SINGLE IMAGE PREVIEW -->
+            <div class="mb-3">
+                <label class="form-label">Slider Image</label>
+
+                <!-- current + updated image same place -->
+                <img id="imagePreview"
+                     src="/upload/<%= data.sliderImage %>"
+                     class="preview-img">
+
+                <!-- file input -->
+                <input type="file" 
+                       name="sliderImage" 
+                       class="form-control mt-2"
+                       onchange="previewImage(event)">
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between">
+
+                <a href="/view_slider" class="btn btn-secondary">
+                    Back
+                </a>
+
+                <button type="submit" class="btn btn-success">
+                    Update Slider
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+
+</div>
+
+<script>
+function previewImage(event) {
+    const file = event.target.files[0]
+    const preview = document.getElementById('imagePreview')
+
+    if (file) {
+        preview.src = URL.createObjectURL(file)
+    }
+}
+</script>
+
+</body>
+</html>

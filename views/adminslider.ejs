@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Amazon Admin - Slider</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #EAEDED;
+}
+
+/* 🔥 NAVBAR */
+.navbar {
+    background: #131921;
+    color: white;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.navbar span {
+    color: #f08804;
+}
+
+/* 🔥 MAIN CONTAINER */
+.wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* 🔥 CARD */
+.container {
+    width: 400px;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+.logo {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #FFD814;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #F7CA00;
+}
+
+/* VIEW BUTTON */
+.view-btn {
+    display: block;
+    text-align: center;
+    background: #232F3E;
+    color: white;
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.view-btn:hover {
+    background: #37475A;
+}
+
+/* SLIDER BUTTON */
+.home-btn {
+    background: #007185;
+}
+
+.home-btn:hover {
+    background: #005f73;
+}
+
+/* IMAGE PREVIEW */
+#preview {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<div class="navbar">
+    Amazon <span>Admin Panel</span>
+</div>
+
+<!-- 🔥 FORM CARD -->
+<div class="wrapper">
+<div class="container">
+
+    <div class="logo">Add Slider</div>
+
+    <form action="/addslider" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="sliderTitle" placeholder="Enter Title" required>
+
+        <input type="text" name="sliderCaption" placeholder="Enter Caption" required>
+
+        <input type="file" name="sliderImage" onchange="previewImage(event)" required>
+
+        <img id="preview">
+
+        <button>Add Slider</button>
+    </form>
+
+    <!-- ACTION BUTTONS -->
+    <a href="/view_slider" class="view-btn">View All Sliders</a>
+
+    <a href="/home" class="view-btn home-btn">Go to Slider</a>
+
+</div>
+</div>
+
+<script>
+function previewImage(event) {
+    const file = event.target.files[0]
+    const preview = document.getElementById('preview')
+
+    if (file) {
+        preview.src = URL.createObjectURL(file)
+        preview.style.display = 'block'
+    }
+}
+</script>
+
+</body>
+</html>
